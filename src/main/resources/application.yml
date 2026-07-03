@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hr-ai-project
+
+  # ---- Database (MySQL / MariaDB) ----
+  datasource:
+    url: jdbc:mysql://localhost:3306/hr_ai_db?createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # ---- Spring AI: OpenAI-compatible provider ----
+  # Set the real key via environment variable OPENAI_API_KEY, never hardcode it.
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:demo-key-replace-me}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.3
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+logging:
+  level:
+    com.peoplehum.hrai: DEBUG
+    org.springframework.web: INFO
